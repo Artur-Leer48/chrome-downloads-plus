@@ -1,0 +1,306 @@
+/* popup.css — Chrome Extensions UI, Dark/Light Mode */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Tokens: Light ── */
+:root {
+  --bg:          #ffffff;
+  --bg-subtle:   #f1f3f4;
+  --bg-hover:    #e8eaed;
+  --border:      #dadce0;
+  --text:        #202124;
+  --text-2:      #5f6368;
+  --text-3:      #80868b;
+  --blue:        #1a73e8;
+  --blue-hover:  #1557b0;
+  --blue-subtle: #e8f0fe;
+  --green:       #1e8e3e;
+  --green-subtle:#e6f4ea;
+  --red:         #d93025;
+  --red-subtle:  #fce8e6;
+  --font: "Google Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ── Tokens: Dark ── */
+[data-theme="dark"] {
+  --bg:          #292a2d;
+  --bg-subtle:   #35363a;
+  --bg-hover:    #3c3d41;
+  --border:      #5f6368;
+  --text:        #e8eaed;
+  --text-2:      #9aa0a6;
+  --text-3:      #80868b;
+  --blue:        #8ab4f8;
+  --blue-hover:  #aecbfa;
+  --blue-subtle: #1e3a5f;
+  --green:       #81c995;
+  --green-subtle:#1e3a28;
+  --red:         #f28b82;
+  --red-subtle:  #4a1c1a;
+}
+
+html, body {
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  width: 340px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+}
+
+.header-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.header-title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.icon-btn:hover { background: var(--bg-hover); }
+.icon-btn svg   { width: 16px; height: 16px; }
+
+.icon-sun  { display: none; }
+.icon-moon { display: block; }
+[data-theme="dark"] .icon-sun  { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Section ── */
+.section {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+/* ── Select ── */
+.select-wrapper {
+  position: relative;
+}
+
+.select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 34px 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.select:hover { border-color: var(--text-3); }
+.select:focus { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-subtle); }
+
+.select-chevron {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+/* ── Status Pill ── */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  align-self: flex-start;
+  transition: background 0.2s, color 0.2s;
+}
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.status-default { background: var(--bg-subtle); color: var(--text-2); }
+.status-default .status-dot { background: var(--text-3); }
+.status-active  { background: var(--green-subtle); color: var(--green); }
+.status-active  .status-dot { background: var(--green); }
+
+/* ── Folder List ── */
+.folder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.folder-list-empty {
+  font-size: 12px;
+  color: var(--text-3);
+  padding: 4px 2px;
+  font-style: italic;
+}
+
+/* ── Folder Row ── */
+.folder-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: background 0.12s;
+  min-width: 0;
+}
+.folder-row:hover { background: var(--bg-hover); }
+
+.folder-row-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.folder-row-name {
+  flex: 1;
+  font-size: 12px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.folder-row-path {
+  font-size: 11px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: 160px;
+}
+
+.folder-row-delete {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.12s, background 0.12s, color 0.12s;
+}
+.folder-row:hover .folder-row-delete { opacity: 1; }
+.folder-row-delete:hover { background: var(--red-subtle); color: var(--red); }
+.folder-row-delete svg { width: 13px; height: 13px; }
+
+/* ── Pick Button ── */
+.btn-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1.5px dashed var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.btn-pick:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--blue-subtle);
+}
+.btn-pick svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Lade-Zustand */
+.btn-pick.loading {
+  opacity: 0.6;
+  cursor: wait;
+  pointer-events: none;
+}
+
+/* ── Fehler ── */
+.error-msg {
+  font-size: 11px;
+  color: var(--red);
+  padding: 0 2px;
+}
+
+/* ── Footer ── */
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 16px 11px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+.footer svg { width: 12px; height: 12px; flex-shrink: 0; }
